@@ -22,10 +22,10 @@ npm run dev
 
 Open `http://localhost:3000/musics`. Add a track with a playable audio URL to your local catalog, then try `/search piano`. The files in [server/](server/) are examples. The player expects Spring’s paginated `content` response.
 
-## The unfinished part
+## Music generation
 
-The search box also accepts `/generate`. The [request code](services/server/musics/GetMusics.ts) reads `NEXT_PUBLIC_FLASK_BACKEND`, but its checked-in URL points to a route the [Flask service](https://github.com/Ear-Tikl/tiklr-musicgen-flask-server) doesn’t serve. Flask returns `urls`, while the player still expects `content`. You can open a generated URL separately.
+The [search box’s `/generate` command](services/server/musics/GetMusics.ts) sends prompts to `NEXT_PUBLIC_FLASK_BACKEND`. The checked-in URL doesn’t match a route in the [Flask service](https://github.com/Ear-Tikl/tiklr-musicgen-flask-server). The player also needs an adapter for Flask’s `urls` response.
 
 Use sample accounts locally. [Login](services/server/users/GetLogin.ts) checks passwords in the browser, and `NEXT_PUBLIC_*` variables are visible to anyone using the site.
 
-`npm run lint` passed with existing hook warnings. `npx --no-install tsc --noEmit --incremental false` passed. The run steps are from source inspection. [GPLv3 licence](LICENSE).
+Local checks passed for `npm run lint` and `npx --no-install tsc --noEmit --incremental false`. Lint reports existing hook warnings. [GPLv3 licence](LICENSE).
